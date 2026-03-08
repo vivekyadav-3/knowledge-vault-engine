@@ -1,67 +1,64 @@
-# ⚡ TaskFlow: Distributed Background Processing Engine
+# 📚 Knowledge Vault Engine
 
-![TaskFlow Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![Next.js](https://img.shields.io/badge/Next.js-UI-black.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-18.x-green.svg)
 ![Redis](https://img.shields.io/badge/Redis-Job%20Queue-red.svg)
 ![BullMQ](https://img.shields.io/badge/BullMQ-Powered-orange.svg)
 
-**TaskFlow** is a highly scalable, event-driven distributed background job architecture.
-It decouples heavy, long-running processing tasks from the main API thread, allowing the frontend to remain instantly responsive under massive workloads. It is capable of asynchronous web scraping, AI-style text analysis, and headless media processing.
+**Knowledge Vault Engine** is a stunning, highly scalable read-it-later application powered by an event-driven distributed background job architecture.
+It completely decouples heavy, long-running processing tasks (like AI text analysis, Cloudflare bypassing, and smart image cropping) from the main API thread, allowing the gorgeous Next.js frontend to remain instantly responsive.
+
+## ✨ Premium Features
+
+- **📖 Immersive Reader Mode**: Converts messy, ad-filled web pages into a beautiful, native distraction-free reading overlay.
+- **🎧 AI Audio Summaries**: Utilizes native browser Web Speech API to read automated AI extractive summaries out loud.
+- **🔍 Real-Time Search & Tag Filtering**: Instantly filters articles via dynamically generated tags and text snippets.
+- **⚡ Zero-Polling WebSocket UI**: Instantly pushes new articles into the React grid the exact millisecond background workers finish processing them.
 
 ## 🚀 Core Architecture
 
-TaskFlow uses a modern microservices approach:
+The Knowledge Vault uses a modern microservices approach:
 
-1.  **Next.js Dashboard**: Submits jobs and maintains a live, zero-polling WebSocket connection for real-time UI updates.
-2.  **Express API Server**: Receives jobs, saves the initial state to **PostgreSQL**, and pushes the heavy tasks into **Redis** using **BullMQ**.
-3.  **Node.js Worker Node(s)**: Listens to the Redis queue, pulls tasks off asynchronously, executes complex logic (concurrency-limited), and broadcasts completion statuses.
+1. **Next.js Dashboard**: A stunning, glassmorphism-inspired UI that submits links and maintains a live WebSocket connection for real-time updates.
+2. **Express API Server**: Receives links, serves static high-res thumbnails, saves state to **PostgreSQL**, and pushes tasks to **Redis** using **BullMQ**.
+3. **Node.js Worker Node(s)**: Listens to the Redis queue, pulls tasks asynchronously, uses Puppeteer to bypass bot-protections, extracts semantics, and intelligently crops photos.
 
 ```mermaid
 graph LR
-    UI[Next.js Client] -->|HTTP POST| API(Express API)
+    UI[Next.js Knowledge Vault] -->|HTTP POST URL| API(Express API)
     UI <-->|WebSocket| API
     API -->|Save State| DB[(PostgreSQL)]
-    API -->|Enqueue Job| Redis((Redis Queue))
-    Redis -->|Dequeue| Worker[BullMQ Worker]
-    Worker -->|Update State| DB
+    API -->|Enqueue Jobs| Redis((Redis Queue))
+    Redis -->|Dequeue| Worker[BullMQ Worker Nodes]
+    Worker -->|Scrape & Analyze| Web[(External Sites)]
+    Worker -->|Update DB| DB
     Worker -->|Emit Status| Redis
 ```
 
-## 💎 Powerful Processors
+## 💎 Powerful Background Processors
 
-TaskFlow includes 4 production-ready worker engines:
-
-- 🕷️ **Web Scraper (`scrape_website`)**
-  - Utilizes headless **Puppeteer** to bypass Cloudflare and render dynamic React/SPA websites.
-  - Extracts all functional DOM links into structured JSON data.
-
-- 🖼️ **Smart Image Resizer (`resize_image`)**
-  - Consumes high-resolution external URLs or raw `data:image` Base64 buffers directly into physical memory.
-  - Uses the **Sharp** C++ engine to optimize aspect ratios and flawlessly shrink massive 4K files into lightweight JPEGs without maxing out API RAM.
+Knowledge Vault includes 2 intelligent, production-ready worker engines running asynchronously:
 
 - 🔮 **AI Text Analytics (`analyze_text`)**
-  - Rips pure visible text from dense websites (e.g., Wikipedia).
+  - Defeats WAF blockades (like Cloudflare) using an automated Puppeteer HTTP fallback.
   - Mathematically calculates **Lexical Density**, **Reading Complexity Level**, and **Sentiment** (Positive/Negative).
-  - Automatically generates an **Extractive Summary** by algorithmically scoring the highest impact sentences in the DOM.
+  - Automatically generates an **Extractive Summary** and extracts Top Keywords by algorithmic DOM scoring.
 
-- 🔲 **Thumbnail Generator (`generate_thumbnail`)**
-  - Implements Sharp's **Entropy Algorithm** to automatically find the most "interesting" subject in a photo (e.g. a face off-center) and perfectly crops a 100x100 square around it.
-  - Can fallback to intelligently scrape hidden `og:image` and `twitter:image` tags if handed a text-webpage link.
-  - Automatically outputs hyper-compressed WebP files, Dominant CSS Hex Colors, and Microscopic blur-placeholders for React skeleton loaders!
+- 🔲 **Smart Image Resizer (`generate_thumbnail`)**
+  - Scrapes `og:image` metadata safely via headless browsers.
+  - Implements Sharp's **Entropy Algorithm** to automatically find the most "interesting" subject in a photo (e.g. a face off-center) and perfectly crops an optimized WebP thumbnail around it.
+  - Automatically generates **Microscopic blur-placeholders** for React skeleton loaders and extracts dominant Hex colors.
 
 ## 🚧 Enterprise-Grade Resilience
 
-TaskFlow is built not to crash.
+- **Concurrency Limiting**: The Worker is hard-coded to a strict `concurrency` block. Heavy Puppeteer windows wait sequentially.
+- **Exponential Backoff**: Transient network errors? The Queue automatically intercepts errors and retries up to 3 times before failing gracefully over WebSockets.
 
-- **Concurrency Limiting**: The Worker is hard-coded to a strict `concurrency` block. If 10,000 jobs are submitted, it only spins up the CPU for exactly 5 at a time, ensuring zero server-side memory leaks.
-- **Exponential Backoff**: Transient network errors? The Queue automatically intercepts errors and retries up to 3 times with exponentially increasing delays (1s \u2192 2s \u2192 4s) before abandoning the task.
-- **True Real-time Events**: Long-polling is disabled. Global `QueueEvents` trigger instant WebSocket payloads directly to the active React client the exact millisecond a job is completed anywhere on the network.
-
-## \uD83D\uDCBB Getting Started
+## 💻 Getting Started
 
 ### 1. Boot up the Database Cluster
 
-Ensure Docker is installed and running, then start the detached Redis and PostgreSQL instances:
+Ensure Docker is installed, then start the detached Redis and PostgreSQL instances:
 
 ```bash
 cd docker
@@ -84,8 +81,4 @@ Launch the Next.js UI, the Express Server, and the Background Worker all at once
 npm run dev:all
 ```
 
-Navigate to `http://localhost:3000` to interact with the system!
-
----
-
-_Architected by a passionate engineer focused on scalability and robust distributed backend architectures._
+Navigate to `http://localhost:3001` (or port mapped output) to interact with your stunning new Knowledge Vault!

@@ -1,0 +1,17 @@
+{
+  "name": "taskflow",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "api-server",
+    "worker",
+    "dashboard",
+    "shared"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "scripts": {
+    "dev:all": "concurrently \"npm run dev --workspace=api-server\" \"npm run dev --workspace=worker\" \"npm run dev --workspace=dashboard\""
+  }
+}
